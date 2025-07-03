@@ -1,0 +1,12 @@
+@{
+  ViewData["Title"] = "Reviews";
+}
+
+<h1>All Reviews:</h1>
+
+<ul>
+  @foreach (Review review in Model)
+  {
+    <li>@review.City, @review.Country - @review.Rating by @review.UserName | <a href="/Reviews/Details/@(review.ReviewId)">View Details</a></li>
+  }
+</ul>
