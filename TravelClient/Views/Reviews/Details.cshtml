@@ -1,0 +1,13 @@
+@{
+  ViewData["Title"] = "Review Details";
+}
+
+<h1>@Model.City, @Model.Country</h1>
+<p>Rating: @Model.Rating/5</p>
+<br>
+
+<p>@Model.Body</p>
+<p>Posted by @Model.UserName</p>
+<hr>
+
+<p>@Html.ActionLink("Back to review list", "Index")</p>
