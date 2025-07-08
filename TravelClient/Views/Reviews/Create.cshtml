@@ -1,0 +1,29 @@
+@{
+  ViewData["Title"] = "New Review";
+}
+
+@model TravelClient.Models.Review
+
+<h4>Add a new review</h4>
+
+@using (Html.BeginForm())
+{
+  @Html.LabelFor(model => model.Body)
+  @Html.TextBoxFor(model => model.Body)
+  <br>
+  @Html.LabelFor(model => model.Rating)
+  @Html.TextBoxFor(model => model.Rating)
+  <br>
+  @Html.LabelFor(model => model.Country)
+  @Html.TextBoxFor(model => model.Country)
+  <br>
+  @Html.LabelFor(model => model.City)
+  @Html.TextBoxFor(model => model.City)
+  <br>
+  @Html.LabelFor(model => model.UserName)
+  @Html.TextBoxFor(model => model.UserName)
+  <br>
+  <input type="submit" value="Add new review" class="btn btn-primary"/>
+}
+
+<p>@Html.ActionLink("Back to review list", "Index")</p>
