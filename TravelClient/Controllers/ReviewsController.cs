@@ -28,4 +28,17 @@ public class ReviewsController : Controller
     Review.Post(review);
     return RedirectToAction("Index");
   }
+
+  public ActionResult Edit(int id)
+  {
+    Review review = Review.GetDetails(id);
+    return View(review);
+  }
+
+  [HttpPost]
+  public ActionResult Edit(Review review)
+  {
+    Review.Put(review);
+    return RedirectToAction("Details", new { id = review.ReviewId });
+  }
 }
