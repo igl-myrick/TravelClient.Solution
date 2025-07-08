@@ -47,5 +47,10 @@ namespace TravelClient.Models
       string jsonReview = JsonConvert.SerializeObject(review);
       ApiHelper.Put(review.ReviewId, jsonReview);
     }
+
+    public static void Delete(int id)
+    {
+      ApiHelper.Delete(id);
+    }
   }
 }
