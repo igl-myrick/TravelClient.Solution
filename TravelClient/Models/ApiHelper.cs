@@ -59,7 +59,7 @@ namespace TravelClient.Models
     public static async void Login(string user)
     {
       RestClient client = new RestClient("http://localhost:5000/");
-      RestRequest request = new RestRequest($"api/auth/register", Method.Post);
+      RestRequest request = new RestRequest($"api/auth/login", Method.Post);
       request.AddHeader("Content-Type", "application/json");
       request.AddJsonBody(user);
       await client.PostAsync(request);
