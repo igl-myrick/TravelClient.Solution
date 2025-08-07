@@ -1,4 +1,3 @@
-using System.Threading.Tasks;
 using RestSharp;
 
 namespace TravelClient.Models
@@ -56,13 +55,14 @@ namespace TravelClient.Models
       await client.PostAsync(request);
     }
 
-    public static async void Login(string user)
+    public static async Task<string> Login(string user)
     {
       RestClient client = new RestClient("http://localhost:5000/");
       RestRequest request = new RestRequest($"api/auth/login", Method.Post);
       request.AddHeader("Content-Type", "application/json");
       request.AddJsonBody(user);
-      await client.PostAsync(request);
+      var response = await client.PostAsync(request);
+      return response.Content;
     }
   }
 }
