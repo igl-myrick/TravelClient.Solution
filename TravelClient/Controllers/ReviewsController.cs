@@ -1,5 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
 using TravelClient.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace TravelClient.Controllers;
 
@@ -7,7 +7,8 @@ public class ReviewsController : Controller
 {
   public IActionResult Index()
   {
-    List<Review> reviews = Review.GetReviews();
+    string jwt = Request.Cookies["jwtCookie"];
+    List<Review> reviews = Review.GetReviews(jwt);
     return View(reviews);
   }
 
