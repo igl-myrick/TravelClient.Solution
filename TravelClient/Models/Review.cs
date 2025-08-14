@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -14,9 +12,9 @@ namespace TravelClient.Models
     public string City { get; set; }
     public string UserName { get; set; }
 
-    public static List<Review> GetReviews()
+    public static List<Review> GetReviews(string jwt)
     {
-      var apiCallTask = ApiHelper.GetAll();
+      var apiCallTask = ApiHelper.GetAll(jwt);
       var result = apiCallTask.Result;
 
       JArray jsonResponse = JsonConvert.DeserializeObject<JArray>(result);
