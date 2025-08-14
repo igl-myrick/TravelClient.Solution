@@ -1,12 +1,16 @@
 using RestSharp;
+using RestSharp.Authenticators;
 
 namespace TravelClient.Models
 {
   public class ApiHelper
   {
-    public static async Task<string> GetAll()
+    public static async Task<string> GetAll(string jwt)
     {
-      RestClient client = new RestClient("http://localhost:5000/");
+      JwtAuthenticator authenticator = new JwtAuthenticator(jwt);
+      RestClientOptions options = new RestClientOptions("http://localhost:5000/");
+      RestClient client = new RestClient(options);
+      client.Authenticator = new JwtAuthenticator(jwt);
       RestRequest request = new RestRequest($"api/reviews", Method.Get);
       RestResponse response = await client.GetAsync(request);
       return response.Content;
@@ -62,7 +66,14 @@ namespace TravelClient.Models
       request.AddHeader("Content-Type", "application/json");
       request.AddJsonBody(user);
       var response = await client.PostAsync(request);
-      return response.Content;
+      if (response.Content.StartsWith("Error"))
+      {
+        return response.Content;
+      }
+      else
+      {
+        return response.Content.Trim('"');
+      }
     }
   }
 }
