@@ -16,8 +16,8 @@ namespace TravelClient.Models
     public static async Task<string> Login(LoginViewModel model)
     {
       string jsonUser = JsonConvert.SerializeObject(model);
-      string jwt = await ApiHelper.Login(jsonUser);
-      return jwt;
+      string result = await ApiHelper.Login(jsonUser);
+      return result;
     }
   }
 }
