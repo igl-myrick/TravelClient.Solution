@@ -1,0 +1,27 @@
+@{
+  ViewData["Title"] = "Accounts";
+}
+
+@using TravelClient.Models
+@model TravelClient.Models.LoginViewModel
+
+<h2>Log in to an account</h2>
+
+@if (!ViewData.ModelState.IsValid)
+{
+  @Html.ValidationSummary("Please fix the following error(s) and resubmit the form:")
+}
+
+@using (Html.BeginForm())
+{
+  @Html.LabelFor(user => user.Username)
+  @Html.TextBoxFor(user => user.Username)
+
+  @Html.LabelFor(user => user.Password)
+  @Html.EditorFor(user => user.Password)
+
+  <input type="submit" value="Login">
+}
+
+<p>@Html.ActionLink("Register an account", "Register")</p>
+<p>@Html.ActionLink("Back to accounts page", "Index")</p>
