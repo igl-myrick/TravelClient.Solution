@@ -14,7 +14,8 @@ public class ReviewsController : Controller
 
   public IActionResult Details(int id)
   {
-    Review review = Review.GetDetails(id);
+    string jwt = Request.Cookies["jwtCookie"];
+    Review review = Review.GetDetails(jwt, id);
     return View(review);
   }
 
@@ -26,33 +27,38 @@ public class ReviewsController : Controller
   [HttpPost]
   public ActionResult Create(Review review)
   {
-    Review.Post(review);
+    string jwt = Request.Cookies["jwtCookie"];
+    Review.Post(jwt, review);
     return RedirectToAction("Index");
   }
 
   public ActionResult Edit(int id)
   {
-    Review review = Review.GetDetails(id);
+    string jwt = Request.Cookies["jwtCookie"];
+    Review review = Review.GetDetails(jwt, id);
     return View(review);
   }
 
   [HttpPost]
   public ActionResult Edit(Review review)
   {
-    Review.Put(review);
+    string jwt = Request.Cookies["jwtCookie"];
+    Review.Put(jwt, review);
     return RedirectToAction("Details", new { id = review.ReviewId });
   }
   
   public ActionResult Delete(int id)
   {
-    Review review = Review.GetDetails(id);
+    string jwt = Request.Cookies["jwtCookie"];
+    Review review = Review.GetDetails(jwt, id);
     return View(review);
   }
 
   [HttpPost, ActionName("Delete")]
   public ActionResult DeleteConfirmed(int id)
   {
-    Review.Delete(id);
+    string jwt = Request.Cookies["jwtCookie"];
+    Review.Delete(jwt, id);
     return RedirectToAction("Index");
   }
 }
