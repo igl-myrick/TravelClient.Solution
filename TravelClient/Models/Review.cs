@@ -23,9 +23,9 @@ namespace TravelClient.Models
       return reviewList;
     }
 
-    public static Review GetDetails(int id)
+    public static Review GetDetails(string jwt, int id)
     {
-      var apiCallTask = ApiHelper.Get(id);
+      var apiCallTask = ApiHelper.Get(jwt, id);
       var result = apiCallTask.Result;
 
       JObject jsonResponse = JsonConvert.DeserializeObject<JObject>(result);
@@ -34,21 +34,21 @@ namespace TravelClient.Models
       return review;
     }
 
-    public static void Post(Review review)
+    public static void Post(string jwt, Review review)
     {
       string jsonReview = JsonConvert.SerializeObject(review);
-      ApiHelper.Post(jsonReview);
+      ApiHelper.Post(jwt, jsonReview);
     }
 
-    public static void Put(Review review)
+    public static void Put(string jwt, Review review)
     {
       string jsonReview = JsonConvert.SerializeObject(review);
-      ApiHelper.Put(review.ReviewId, jsonReview);
+      ApiHelper.Put(jwt, review.ReviewId, jsonReview);
     }
 
-    public static void Delete(int id)
+    public static void Delete(string jwt, int id)
     {
-      ApiHelper.Delete(id);
+      ApiHelper.Delete(jwt, id);
     }
   }
 }
