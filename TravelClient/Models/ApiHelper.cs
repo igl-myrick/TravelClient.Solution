@@ -5,46 +5,52 @@ namespace TravelClient.Models
 {
   public class ApiHelper
   {
-    public static async Task<string> GetAll(string jwt)
+    private static RestClient Authenticate(string jwt)
     {
       JwtAuthenticator authenticator = new JwtAuthenticator(jwt);
       RestClientOptions options = new RestClientOptions("http://localhost:5000/");
       RestClient client = new RestClient(options);
       client.Authenticator = new JwtAuthenticator(jwt);
+      return client;
+    }
+
+    public static async Task<string> GetAll(string jwt)
+    {
+      RestClient client = Authenticate(jwt);
       RestRequest request = new RestRequest($"api/reviews", Method.Get);
       RestResponse response = await client.GetAsync(request);
       return response.Content;
     }
 
-    public static async Task<string> Get(int id)
+    public static async Task<string> Get(string jwt, int id)
     {
-      RestClient client = new RestClient("http://localhost:5000/");
+      RestClient client = Authenticate(jwt);
       RestRequest request = new RestRequest($"api/reviews/{id}", Method.Get);
       RestResponse response = await client.GetAsync(request);
       return response.Content;
     }
 
-    public static async void Post(string newReview)
+    public static async void Post(string jwt, string newReview)
     {
-      RestClient client = new RestClient("http://localhost:5000/");
+      RestClient client = Authenticate(jwt);
       RestRequest request = new RestRequest($"api/reviews", Method.Post);
       request.AddHeader("Content-Type", "application/json");
       request.AddJsonBody(newReview);
       await client.PostAsync(request);
     }
 
-    public static async void Put(int id, string newReview)
+    public static async void Put(string jwt, int id, string newReview)
     {
-      RestClient client = new RestClient("http://localhost:5000/");
+      RestClient client = Authenticate(jwt);
       RestRequest request = new RestRequest($"api/reviews/{id}", Method.Put);
       request.AddHeader("Content-Type", "application/json");
       request.AddJsonBody(newReview);
       await client.PutAsync(request);
     }
 
-    public static async void Delete(int id)
+    public static async void Delete(string jwt, int id)
     {
-      RestClient client = new RestClient("http://localhost:5000/");
+      RestClient client = Authenticate(jwt);
       RestRequest request = new RestRequest($"api/reviews/{id}", Method.Delete);
       request.AddHeader("Content-Type", "application/json");
       await client.DeleteAsync(request);
