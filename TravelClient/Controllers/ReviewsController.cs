@@ -76,4 +76,12 @@ public class ReviewsController : Controller
     string[] output = result.Select(pair => string.Format("{0}: {1}", pair.Key.ToString(), pair.Value.ToString())).ToArray();
     return View(output);
   }
+
+  public ActionResult HighestRated()
+  {
+    string jwt = Request.Cookies["jwtCookie"];
+    Dictionary<string, double> result = Review.GetHighestRated(jwt);
+    string[] output = result.Select(pair => string.Format("{0}: {1}", pair.Key.ToString(), pair.Value.ToString())).ToArray();
+    return View(output);
+  }
 }
