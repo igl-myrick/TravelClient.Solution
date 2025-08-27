@@ -46,7 +46,7 @@ public class ReviewsController : Controller
     Review.Put(jwt, review);
     return RedirectToAction("Details", new { id = review.ReviewId });
   }
-  
+
   public ActionResult Delete(int id)
   {
     string jwt = Request.Cookies["jwtCookie"];
@@ -67,5 +67,13 @@ public class ReviewsController : Controller
     string jwt = Request.Cookies["jwtCookie"];
     Review review = Review.GetRandom(jwt);
     return View(review);
+  }
+
+  public ActionResult MostPopular()
+  {
+    string jwt = Request.Cookies["jwtCookie"];
+    Dictionary<string, int> result = Review.GetMostPopular(jwt);
+    string[] output = result.Select(pair => string.Format("{0}: {1}", pair.Key.ToString(), pair.Value.ToString())).ToArray();
+    return View(output);
   }
 }
