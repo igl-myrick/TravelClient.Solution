@@ -61,4 +61,11 @@ public class ReviewsController : Controller
     Review.Delete(jwt, id);
     return RedirectToAction("Index");
   }
+
+  public ActionResult Random()
+  {
+    string jwt = Request.Cookies["jwtCookie"];
+    Review review = Review.GetRandom(jwt);
+    return View(review);
+  }
 }
