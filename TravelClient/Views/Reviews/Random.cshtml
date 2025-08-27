@@ -1,0 +1,14 @@
+@{
+  ViewData["Title"] = "Random Review";
+}
+
+<h1>@Model.City, @Model.Country</h1>
+<p>Rating: @Model.Rating/5</p>
+<br>
+
+<p>@Model.Body</p>
+<p>Posted by @Model.UserName</p>
+<hr>
+
+<p>@Html.ActionLink("Back to review list", "Index")</p>
+<p>@Html.ActionLink("See another random review", "Random")</p>
