@@ -34,6 +34,39 @@ namespace TravelClient.Models
       return review;
     }
 
+    public static Review GetRandom(string jwt)
+    {
+      var apiCallTask = ApiHelper.GetRandom(jwt);
+      var result = apiCallTask.Result;
+
+      JObject jsonResponse = JsonConvert.DeserializeObject<JObject>(result);
+      Review review = JsonConvert.DeserializeObject<Review>(jsonResponse.ToString());
+
+      return review;
+    }
+
+    public static Dictionary<string, int> GetMostPopular(string jwt)
+    {
+      var apiCallTask = ApiHelper.GetMostPopular(jwt);
+      var result = apiCallTask.Result;
+
+      JObject jsonResponse = JsonConvert.DeserializeObject<JObject>(result);
+      Dictionary<string, int> popularResults = JsonConvert.DeserializeObject<Dictionary<string, int>>(jsonResponse.ToString());
+
+      return popularResults;
+    }
+
+    public static Dictionary<string, double> GetHighestRated(string jwt)
+    {
+      var apiCallTask = ApiHelper.GetHighestRated(jwt);
+      var result = apiCallTask.Result;
+
+      JObject jsonResponse = JsonConvert.DeserializeObject<JObject>(result);
+      Dictionary<string, double> highestRated = JsonConvert.DeserializeObject<Dictionary<string, double>>(jsonResponse.ToString());
+
+      return highestRated;
+    }
+
     public static void Post(string jwt, Review review)
     {
       string jsonReview = JsonConvert.SerializeObject(review);
