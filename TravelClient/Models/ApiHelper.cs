@@ -30,6 +30,30 @@ namespace TravelClient.Models
       return response.Content;
     }
 
+    public static async Task<string> GetRandom(string jwt)
+    {
+      RestClient client = Authenticate(jwt);
+      RestRequest request = new RestRequest($"api/reviews/random", Method.Get);
+      RestResponse response = await client.GetAsync(request);
+      return response.Content;
+    }
+
+    public static async Task<string> GetMostPopular(string jwt)
+    {
+      RestClient client = Authenticate(jwt);
+      RestRequest request = new RestRequest($"api/reviews/popular", Method.Get);
+      RestResponse response = await client.GetAsync(request);
+      return response.Content;
+    }
+
+    public static async Task<string> GetHighestRated(string jwt)
+    {
+      RestClient client = Authenticate(jwt);
+      RestRequest request = new RestRequest($"api/reviews/highest-rated", Method.Get);
+      RestResponse response = await client.GetAsync(request);
+      return response.Content;
+    }
+
     public static async void Post(string jwt, string newReview)
     {
       RestClient client = Authenticate(jwt);
